@@ -1,31 +1,30 @@
-# Motion vidéo
+[Français](README.fr.md)
 
-Un studio de création de vidéos en motion design piloté par Claude. Vous décrivez votre film dans une page de travail (un Artifact) : vos médias et ce que vous voulez en faire, les médias à générer, l'enchaînement ou l'esprit du film, les transitions et les animations. Claude vous présente des planches avec des extraits animés à commenter, génère les médias, rédige une narration que vous pouvez modifier, propose des voix et des styles de sous-titres, puis rend le MP4 final. Vous pouvez ensuite retoucher le film à la main dans HyperFrames Studio.
+# Motion video
 
-Il suffit de dire à Claude « motion vidéo » ou « je veux faire une vidéo sur… ».
+A motion design video studio driven by Claude, packaged as a Claude Code plugin. You describe your film on a working page (an Artifact): your media and what to do with them, the media to generate, the sequence or mood of the film, transitions and animations. Claude shows you boards with animated excerpts to comment on, generates the media, writes a narration you can edit, suggests voices and subtitle styles, then renders the final MP4. You can then fine-tune the film by hand in HyperFrames Studio.
 
-Une réalisation de [Crystal Trois](https://crystal-trois.com), société d'accompagnement à la transformation IA orientée fonds, dirigeants et comex.
+**Language:** the working page and the plugin instructions are written in French. You can chat with Claude in English, and the film itself can be produced in English or another language (a setting in the brief), but the buttons and labels of the page are in French.
 
-Nos autres réalisations :
+Built by [Crystal Trois](https://crystal-trois.com), an AI transformation advisory firm working with investment funds, business leaders and executive committees.
 
-- [Ideat-IA](https://ideat-ia.com) : aide à la décision par un collège d'experts tenus par plusieurs IA
-- [Partie Adverse](https://partie-adverse.com) : préparation d'une issue amiable à un litige par des IA qui confrontent les deux camps
-- [Accessibility Sentinel](https://accessibility-sentinel.com) : recherche et audit en accessibilité numérique (RGAA et WCAG)
-- [Tradeshow Video Player](https://video-player.crystal-trois.com) : lecteur vidéo autonome pour salons, musées et halls d'accueil
-- [Listen AI Pro](https://listen-ai-pro.com) : transcription de réunions avec l'IA de votre choix
+Our other work:
 
-## Ce qu'il faut avoir
+- [Ideat-IA](https://ideat-ia.com): decision support from a panel of experts played by several AI models
+- [Partie Adverse](https://partie-adverse.com): prepares an out-of-court settlement, with AI models confronting both sides of a dispute
+- [Accessibility Sentinel](https://accessibility-sentinel.com): digital accessibility research and audits (RGAA and WCAG)
+- [Tradeshow Video Player](https://video-player.crystal-trois.com): stand-alone video player for trade shows, museums and lobbies
+- [Listen AI Pro](https://listen-ai-pro.com): meeting transcription with the AI of your choice
 
-- **Un abonnement Claude** (Pro, Max, Team ou Enterprise) et **Claude Code** : l'application de bureau Claude (onglet Code) ou Claude Code dans un terminal.
-- Aucun compte GitHub ni connecteur GitHub dans Claude : le dépôt est public, l'installation passe simplement par Git.
-- **Une clé OpenRouter** (images, plans vidéo, musique) et **une clé ElevenLabs** (voix off). Voir plus bas.
-- Un ordinateur Windows ou Mac avec environ 2 Go d'espace libre.
+## Requirements
 
-## 1. Installer les logiciels nécessaires
+- A **Claude subscription** (Pro, Max, Team or Enterprise) and **Claude Code**: the Claude desktop app (Code tab) or Claude Code in a terminal.
+- An **OpenRouter key** (images, video shots, music) and an **ElevenLabs key** (voice-over). These are paid services, billed separately from Claude.
+- A Windows or Mac computer with about 2 GB of free space.
 
-### Windows
+## 1. Install the required software
 
-Ouvrez **PowerShell** (menu Démarrer, tapez « PowerShell ») et collez ces commandes une par une. Acceptez les éventuelles demandes d'autorisation.
+### Windows (PowerShell)
 
 ```powershell
 winget install --id Git.Git -e
@@ -35,24 +34,24 @@ winget install --id Gyan.FFmpeg -e
 winget install --id Google.Chrome -e
 ```
 
-**Fermez PowerShell et rouvrez-le** (pour que les nouveaux programmes soient reconnus), puis :
+**Close PowerShell and open it again** (so the new programs are found), then:
 
 ```powershell
 python -m pip install requests
 npx --yes hyperframes skills
 ```
 
-La dernière commande installe les skills HyperFrames (le moteur de montage) pour Claude.
+The last command installs the HyperFrames skills (the editing engine) for Claude.
 
-Si vous n'avez pas encore Claude Code en ligne de commande :
+If you do not have Claude Code on the command line yet:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
 ```
 
-### Mac
+### Mac (Terminal)
 
-Ouvrez le **Terminal**. Si Homebrew n'est pas installé, installez-le depuis brew.sh. Puis :
+Install Homebrew from brew.sh if needed, then:
 
 ```bash
 brew install git node python ffmpeg
@@ -62,82 +61,47 @@ npx --yes hyperframes skills
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-## 2. Installer la skill
-
-Dans PowerShell (Windows) ou le Terminal (Mac) :
+## 2. Install the plugin
 
 ```bash
 claude plugin marketplace add Crystal-Trois/motion-video
 claude plugin install motion-video@motion-video
 ```
 
-Redémarrez ensuite l'application Claude (ou relancez `claude`).
+Then restart the Claude app (or relaunch `claude`).
 
-**Plus simple :** vous pouvez aussi ouvrir l'application Claude, onglet Code, et coller ce message :
+## 3. Add your keys
 
-> Installe pour moi le plugin Claude Code du dépôt GitHub Crystal-Trois/motion-video : vérifie que Git, Node.js, Python avec le module requests, ffmpeg et Google Chrome sont installés (installe ce qui manque), lance `npx --yes hyperframes skills`, puis `claude plugin marketplace add Crystal-Trois/motion-video` et `claude plugin install motion-video@motion-video`. Explique-moi chaque étape où je dois agir.
+Create a `.motion-video` folder in your home folder (`C:\Users\<you>\.motion-video\` on Windows, `~/.motion-video/` on Mac) with two text files, each holding only the key, on a single line:
 
-## 3. Déposer vos clés
-
-Créez un dossier `.motion-video` dans votre dossier personnel :
-- Windows : `C:\Users\<votre nom>\.motion-video\`
-- Mac : `~/.motion-video/`
-
-Placez-y deux fichiers texte, chacun contenant uniquement la clé, sur une seule ligne :
-
-| Fichier | Clé | Où l'obtenir |
+| File | Key | Where to get it |
 |---|---|---|
-| `openrouter.txt` | OpenRouter | openrouter.ai, menu **Keys**, **Create Key**. Ajoutez du crédit (menu **Credits**) et fixez une limite mensuelle sur la clé, par exemple 20 $. |
-| `elevenlabs.txt` | ElevenLabs | elevenlabs.io, **Developers**, **API Keys**, **Create API Key**. Cochez au minimum les permissions **Text to Speech**, **Voices** (lecture) et **User** (lecture). |
+| `openrouter.txt` | OpenRouter | openrouter.ai, **Keys**, **Create Key**. Add credit and set a monthly limit on the key, for example $20. |
+| `elevenlabs.txt` | ElevenLabs | elevenlabs.io, **Developers**, **API Keys**. Allow at least **Text to Speech**, **Voices** (read) and **User** (read). |
 
-Ne partagez jamais ces fichiers et ne les mettez pas dans un dossier synchronisé publiquement.
+Never share these files or put them in a publicly synced folder.
 
-Ordre de grandeur des coûts pour un film d'une minute : 0,05 $ par image générée, 0,40 à 0,60 $ par plan vidéo de 5 secondes, 0,08 $ pour la musique. La voix off utilise le quota de caractères de votre abonnement ElevenLabs. La skill annonce toujours le coût avant de générer, et vous prévient quand une clé approche de sa limite.
+Rough costs for a one-minute film: $0.05 per generated image, $0.40 to $0.60 per 5-second video shot, $0.08 for the music. The voice-over uses your ElevenLabs character quota. Claude states the cost before generating and warns you when a key is close to its limit.
 
-## 4. Vérifier l'installation
+## 4. Check the installation
 
-Dans Claude (onglet Code), demandez : « vérifie l'installation de motion vidéo ». Claude lance un contrôle qui affiche une ligne par élément :
+In Claude, ask: "check the motion video installation". It prints one line per item (the output is in French: `OK` or `MANQUE`, meaning missing).
 
-```
-OK      Python 3.12.7
-OK      module Python requests
-OK      ffmpeg
-...
-OK      OpenRouter répond : 20.0 $ restants
-OK      ElevenLabs répond : 30000 caractères restants
+## 5. Use it
 
-Tout est prêt.
-```
+For example: "motion video: a 30-second film to present our pottery workshop". Claude creates the project in `Documents/Videos/` and gives you the link to the working page. At each step (brief, animated boards, generated media, narration, preview then final MP4), fill in or comment on the page, validate, then tell Claude you are done.
 
-Chaque ligne « MANQUE » indique quoi installer.
-
-## 5. Utiliser la skill
-
-Dites par exemple à Claude : « motion vidéo : un film de 30 secondes pour présenter notre atelier de céramique ». Claude crée le projet dans `Documents/Videos/` et vous donne le lien de la page de travail. Ensuite, à chaque étape :
-
-1. Remplissez ou commentez dans la page, puis cliquez sur le bouton de validation.
-2. Revenez dans la conversation et dites « c'est prêt ».
-
-Les étapes : brief, planches animées, médias générés, narration (texte, voix, sous-titres), aperçu puis MP4 final. À la fin, Claude propose d'ouvrir le film dans **HyperFrames Studio**, un éditeur dans le navigateur avec la timeline du film : vous pouvez y changer un texte, une durée ou l'ordre des plans, puis demander un nouveau rendu.
-
-## Mises à jour
-
-Pour récupérer la dernière version :
+## Update
 
 ```bash
 claude plugin marketplace update motion-video
 claude plugin update motion-video@motion-video
 ```
 
-Puis redémarrez Claude.
+## Contributing
 
-## En cas de problème
+To suggest an improvement or report a problem, open an issue on GitHub.
 
-- **« Clé introuvable »** : vérifiez le nom des fichiers (`openrouter.txt`, `elevenlabs.txt`) et le dossier `.motion-video`.
-- **« missing the permission text_to_speech »** : activez la permission Text to Speech sur la clé ElevenLabs.
-- **« LIMITE ATTEINTE »** : le crédit OpenRouter ou le quota ElevenLabs est épuisé ; la date de remise à zéro est indiquée.
-- **Échec de `claude plugin marketplace add`** : vérifiez que Git est installé (`git --version`), fermez et rouvrez le terminal, puis relancez la commande.
+## License
 
-## Contribuer
-
-Le dépôt est en lecture seule pour tous sauf son auteur. Pour proposer une amélioration ou signaler un problème, ouvrez une issue sur GitHub ou écrivez directement à Jérôme.
+[MIT](LICENSE). Third-party tools and services (HyperFrames, OpenRouter, ElevenLabs) have their own terms.

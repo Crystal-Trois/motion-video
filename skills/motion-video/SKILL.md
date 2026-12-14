@@ -138,4 +138,4 @@ Lire `projet.json` pour retrouver l'URL, puis `projet/etat`. Ne jamais republier
 
 ## Installation et mises à jour
 
-La skill est distribuée comme plugin Claude Code (dépôt `jherard-fr/motion-video`). Installation, prérequis et clés : voir le README du dépôt. Si l'utilisateur demande de l'aide pour installer, suivre ce README pas à pas avec lui.
+La skill est distribuée comme plugin Claude Code (dépôt `Crystal-Trois/motion-video`). Installation, prérequis et clés : voir le README du dépôt. Si l'utilisateur demande de l'aide pour installer, suivre ce README pas à pas avec lui.

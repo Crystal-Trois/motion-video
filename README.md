@@ -67,7 +67,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 Dans PowerShell (Windows) ou le Terminal (Mac) :
 
 ```bash
-claude plugin marketplace add jherard-fr/motion-video
+claude plugin marketplace add Crystal-Trois/motion-video
 claude plugin install motion-video@motion-video
 ```
 
@@ -75,7 +75,7 @@ Redémarrez ensuite l'application Claude (ou relancez `claude`).
 
 **Plus simple :** vous pouvez aussi ouvrir l'application Claude, onglet Code, et coller ce message :
 
-> Installe pour moi le plugin Claude Code du dépôt GitHub jherard-fr/motion-video : vérifie que Git, Node.js, Python avec le module requests, ffmpeg et Google Chrome sont installés (installe ce qui manque), lance `npx --yes hyperframes skills`, puis `claude plugin marketplace add jherard-fr/motion-video` et `claude plugin install motion-video@motion-video`. Explique-moi chaque étape où je dois agir.
+> Installe pour moi le plugin Claude Code du dépôt GitHub Crystal-Trois/motion-video : vérifie que Git, Node.js, Python avec le module requests, ffmpeg et Google Chrome sont installés (installe ce qui manque), lance `npx --yes hyperframes skills`, puis `claude plugin marketplace add Crystal-Trois/motion-video` et `claude plugin install motion-video@motion-video`. Explique-moi chaque étape où je dois agir.
 
 ## 3. Déposer vos clés
 

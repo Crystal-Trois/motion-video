@@ -4,6 +4,8 @@ Un studio de création de vidéos en motion design piloté par Claude. Vous déc
 
 Il suffit de dire à Claude « motion vidéo » ou « je veux faire une vidéo sur… ».
 
+Une réalisation de [Crystal Trois](https://crystal-trois.com), société d'accompagnement à la transformation IA orientée fonds, dirigeants et comex.
+
 ## Ce qu'il faut avoir
 
 - **Un abonnement Claude** (Pro, Max, Team ou Enterprise) et **Claude Code** : l'application de bureau Claude (onglet Code) ou Claude Code dans un terminal.

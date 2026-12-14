@@ -6,6 +6,14 @@ Il suffit de dire à Claude « motion vidéo » ou « je veux faire une vidéo s
 
 Une réalisation de [Crystal Trois](https://crystal-trois.com), société d'accompagnement à la transformation IA orientée fonds, dirigeants et comex.
 
+Nos autres réalisations :
+
+- [Ideat-IA](https://ideat-ia.com) : aide à la décision par un collège d'experts tenus par plusieurs IA
+- [Partie Adverse](https://partie-adverse.com) : préparation d'une issue amiable à un litige par des IA qui confrontent les deux camps
+- [Accessibility Sentinel](https://accessibility-sentinel.com) : recherche et audit en accessibilité numérique (RGAA et WCAG)
+- [Tradeshow Video Player](https://video-player.crystal-trois.com) : lecteur vidéo autonome pour salons, musées et halls d'accueil
+- [Listen AI Pro](https://listen-ai-pro.com) : transcription de réunions avec l'IA de votre choix
+
 ## Ce qu'il faut avoir
 
 - **Un abonnement Claude** (Pro, Max, Team ou Enterprise) et **Claude Code** : l'application de bureau Claude (onglet Code) ou Claude Code dans un terminal.
